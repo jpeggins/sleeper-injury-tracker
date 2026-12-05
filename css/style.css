@@ -80,6 +80,11 @@ th.sortable.sorted::after { content: ' ▼'; font-size: 9px; }
 .bar .seg.rostered { background: linear-gradient(90deg, #f97316, #ef4444); }
 .bar .seg.after { background: repeating-linear-gradient(45deg, #ef4444 0 4px, #7f1d1d 4px 8px); }
 .badge.start { background: rgba(0,180,216,.18); color: #67e8f9; }
+.badge.bench { background: rgba(148,163,184,.18); color: #cbd5e1; }
+.at-only { display: none; }
+.all-time .at-only { display: table-cell; }
+.rules select { margin-left: 6px; }
+.seasons { width: 100%; }
 .badge.dropped { background: rgba(239,68,68,.2); color: #fca5a5; }
 .grid-wrap { overflow-x: auto; margin-top: 8px; }
 .grid { width: auto; font-size: 13px; }
@@ -104,7 +109,7 @@ footer { margin-top: 26px; text-align: center; }
 code { background: #2d3047; padding: 1px 5px; border-radius: 4px; }
 
 @media (max-width: 640px) {
-    .hide-sm { display: none; }
+    .hide-sm, .all-time .hide-sm { display: none; }
     th, td { padding: 8px 6px; }
     tr.detail > td { padding-left: 8px; }
     .team-cell img, .avatar-ph { display: none; }

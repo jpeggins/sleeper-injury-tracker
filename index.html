@@ -26,6 +26,7 @@
         </section>
 
         <section class="card rules">
+            <label for="season-select">Season <select id="season-select" aria-label="Season"></select></label>
             <label title="Keep charging a team for a player it dropped while he was hurt, until he's healthy or another team picks him up"><input type="checkbox" id="drops-input"> Count weeks after a hurt player is dropped</label>
             <label title="Doubtful players almost never play"><input type="checkbox" id="doubtful-input"> Count Doubtful as out</label>
             <div id="weeks-counted" class="muted"></div>
@@ -43,8 +44,10 @@
                             <th class="team-col">Team</th>
                             <th class="num sortable" data-sort="total" title="Weeks a player was out (IR, Out, Doubtful) while on this team, plus weeks after he was dropped hurt">Weeks out</th>
                             <th class="bar-col hide-sm"></th>
-                            <th class="num sortable" data-sort="players" title="Different players who missed at least one week">Players</th>
-                            <th class="num sortable hide-sm" data-sort="keyWeeks" title="Weeks out for players who started at least one week for this team">Starter wks</th>
+                            <th class="num sortable" data-sort="impact" title="Weeks out weighted by how often the team started the player when he was healthy: a full-time starter counts 1 per week out, a part-time flex about 0.3, a stash 0">Impact</th>
+                            <th class="num sortable" data-sort="players" title="Different players who missed at least one week (added up per season)">Players</th>
+                            <th class="num sortable at-only" data-sort="avg" title="Weeks out per season in the league">Avg / season</th>
+                            <th class="num sortable at-only hide-sm" data-sort="impactAvg" title="Impact (starter weeks lost) per season in the league">Impact / season</th>
                             <th class="num sortable hide-sm" data-sort="droppedHurt" title="Players dropped while hurt (usually season-ending)">Dropped hurt</th>
                             <th class="num sortable hide-sm" data-sort="q" title="Weeks a rostered player was listed Questionable">Q wks</th>
                         </tr>
@@ -52,16 +55,16 @@
                     <tbody id="team-rows"></tbody>
                 </table>
             </div>
-            <p class="muted small">Click a team to see each injured player week by week. Bye weeks don't count. <span class="legend"><i class="c IR"></i>IR <i class="c O"></i>Out <i class="c D"></i>Doubtful <i class="c Q"></i>Questionable <i class="c ok"></i>Healthy <i class="c drop"></i>After drop <i class="c bye"></i>Bye</span></p>
+            <p class="muted small"><b>Impact</b> = starter weeks lost: each week out is weighted by how often that team started the player when he was healthy (* = fewer than 3 healthy weeks on that team, so it uses how often the league started him that season, or last season; hover a badge for the numbers). Click a team for details. Bye weeks don't count. <span class="legend"><i class="c IR"></i>IR <i class="c O"></i>Out <i class="c D"></i>Doubtful <i class="c Q"></i>Questionable <i class="c ok"></i>Healthy <i class="c drop"></i>After drop <i class="c bye"></i>Bye</span></p>
 
-            <h2>Week by week</h2>
-            <p class="muted small">Players out on each roster that week (including after-drop weeks when counted).</p>
+            <h2 id="heat-title">Week by week</h2>
+            <p class="muted small" id="heat-note"></p>
             <div class="card table-card"><table class="heat" id="heat"></table></div>
 
-            <h2>Most weeks missed</h2>
+            <h2>Costliest injuries</h2>
             <div class="card table-card">
                 <table class="weeks">
-                    <thead><tr><th>Player</th><th class="num">Weeks out</th><th>Charged to</th></tr></thead>
+                    <thead><tr><th>Player</th><th class="at-only">Season</th><th class="num">Weeks out</th><th class="num" title="Starter weeks lost">Impact</th><th>Charged to</th></tr></thead>
                     <tbody id="player-rows"></tbody>
                 </table>
             </div>
