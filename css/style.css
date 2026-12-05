@@ -83,6 +83,7 @@ th.sortable.sorted::after { content: ' ▼'; font-size: 9px; }
 .badge.bench { background: rgba(148,163,184,.18); color: #cbd5e1; }
 .at-only { display: none; }
 .all-time .at-only { display: table-cell; }
+.all-time .bar-col { display: none; }
 .rules select { margin-left: 6px; }
 .seasons { width: 100%; }
 .badge.dropped { background: rgba(239,68,68,.2); color: #fca5a5; }
