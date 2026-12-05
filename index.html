@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Injury Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%2238%22 y=%2210%22 width=%2224%22 height=%2280%22 rx=%224%22 fill=%22%23ef4444%22/%3E%3Crect x=%2210%22 y=%2238%22 width=%2280%22 height=%2224%22 rx=%224%22 fill=%22%23ef4444%22/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>Injury Tracker</h1>
+            <p class="muted small tagline">Who's had the worst injury luck?</p>
+            <p id="league-name" class="muted">Loading league…</p>
+        </header>
+
+        <section class="card league-picker">
+            <form id="user-form">
+                <label for="username-input">Sleeper username</label>
+                <input type="text" id="username-input" placeholder="e.g. sleeperuser" autocomplete="username" autocapitalize="off" spellcheck="false">
+                <button type="submit">Find my leagues</button>
+            </form>
+            <select id="league-select" class="hidden" aria-label="League"></select>
+            <div id="user-status" class="muted small"></div>
+        </section>
+
+        <section class="card rules">
+            <label title="Keep charging a team for a player it dropped while he was hurt, until he's healthy or another team picks him up"><input type="checkbox" id="drops-input"> Count weeks after a hurt player is dropped</label>
+            <label title="Doubtful players almost never play"><input type="checkbox" id="doubtful-input"> Count Doubtful as out</label>
+            <div id="weeks-counted" class="muted"></div>
+        </section>
+
+        <div id="error" class="card error hidden"></div>
+        <div id="loading" class="loading"><div class="spinner"></div><span>Loading Sleeper data…</span></div>
+
+        <section id="results" class="hidden">
+            <div id="awards" class="awards"></div>
+            <div class="card table-card">
+                <table class="balances standings">
+                    <thead>
+                        <tr>
+                            <th class="team-col">Team</th>
+                            <th class="num sortable" data-sort="total" title="Weeks a player was out (IR, Out, Doubtful) while on this team, plus weeks after he was dropped hurt">Weeks out</th>
+                            <th class="bar-col hide-sm"></th>
+                            <th class="num sortable" data-sort="players" title="Different players who missed at least one week">Players</th>
+                            <th class="num sortable hide-sm" data-sort="keyWeeks" title="Weeks out for players who started at least one week for this team">Starter wks</th>
+                            <th class="num sortable hide-sm" data-sort="droppedHurt" title="Players dropped while hurt (usually season-ending)">Dropped hurt</th>
+                            <th class="num sortable hide-sm" data-sort="q" title="Weeks a rostered player was listed Questionable">Q wks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="team-rows"></tbody>
+                </table>
+            </div>
+            <p class="muted small">Click a team to see each injured player week by week. Bye weeks don't count. <span class="legend"><i class="c IR"></i>IR <i class="c O"></i>Out <i class="c D"></i>Doubtful <i class="c Q"></i>Questionable <i class="c ok"></i>Healthy <i class="c drop"></i>After drop <i class="c bye"></i>Bye</span></p>
+
+            <h2>Week by week</h2>
+            <p class="muted small">Players out on each roster that week (including after-drop weeks when counted).</p>
+            <div class="card table-card"><table class="heat" id="heat"></table></div>
+
+            <h2>Most weeks missed</h2>
+            <div class="card table-card">
+                <table class="weeks">
+                    <thead><tr><th>Player</th><th class="num">Weeks out</th><th>Charged to</th></tr></thead>
+                    <tbody id="player-rows"></tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="muted small">League data from the public <a href="https://docs.sleeper.com/" target="_blank" rel="noopener">Sleeper API</a>. Injury reports and reserve lists from <a href="https://nflverse.com" target="_blank" rel="noopener">nflverse</a>, refreshed nightly<span id="data-updated"></span>.</footer>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
